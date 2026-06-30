@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebRTC Leak Detector — demo</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 640px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 1rem;
+        border-radius: 8px;
+        overflow: auto;
+      }
+      .leak {
+        color: #dc2626;
+        font-weight: 600;
+      }
+      .safe {
+        color: #16a34a;
+        font-weight: 600;
+      }
+      a {
+        color: #2563eb;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>WebRTC Leak Detector</h1>
+    <p>
+      Running a local WebRTC IP check… Full suite at
+      <a href="https://whatismytools.com/vpn-leak">whatismytools.com/vpn-leak</a>.
+    </p>
+    <p id="status"></p>
+    <pre id="output">…</pre>
+
+    <script type="module">
+      // After `npm run build`, this resolves to the compiled ESM output.
+      import { detectWebRTCLeak } from "../dist/index.js";
+
+      const status = document.getElementById("status");
+      const output = document.getElementById("output");
+
+      detectWebRTCLeak()
+        .then((result) => {
+          output.textContent = JSON.stringify(result, null, 2);
+          status.innerHTML = result.leak
+            ? '<span class="leak">⚠️ Leak detected — a public IP was exposed.</span>'
+            : '<span class="safe">✅ No public IP leaked via WebRTC.</span>';
+        })
+        .catch((err) => {
+          status.textContent = "Error: " + err.message;
+        });
+    </script>
+  </body>
+</html>
