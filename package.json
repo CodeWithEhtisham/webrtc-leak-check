@@ -1,5 +1,5 @@
 {
-  "name": "webrtc-leak-detector",
+  "name": "webrtc-leak-check",
   "version": "0.1.0",
   "description": "Zero-dependency WebRTC IP leak detector for the browser. Reveals the local and public IP addresses WebRTC exposes, even behind a VPN.",
   "type": "module",
@@ -35,10 +35,10 @@
   "homepage": "https://whatismytools.com/vpn-leak",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CodeWithEhtisham/webrtc-leak-detector.git"
+    "url": "git+https://github.com/CodeWithEhtisham/webrtc-leak-check.git"
   },
   "bugs": {
-    "url": "https://github.com/CodeWithEhtisham/webrtc-leak-detector/issues"
+    "url": "https://github.com/CodeWithEhtisham/webrtc-leak-check/issues"
   },
   "license": "MIT",
   "sideEffects": false,

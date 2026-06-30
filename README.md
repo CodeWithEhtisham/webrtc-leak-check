@@ -1,7 +1,7 @@
-# webrtc-leak-detector
+# webrtc-leak-check
 
-[![npm version](https://img.shields.io/npm/v/webrtc-leak-detector.svg)](https://www.npmjs.com/package/webrtc-leak-detector)
-[![license](https://img.shields.io/npm/l/webrtc-leak-detector.svg)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/webrtc-leak-check.svg)](https://www.npmjs.com/package/webrtc-leak-check)
+[![license](https://img.shields.io/npm/l/webrtc-leak-check.svg)](./LICENSE)
 [![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](./package.json)
 
 Zero-dependency **WebRTC IP leak detector** for the browser. It reveals the local and public IP addresses your browser exposes through WebRTC — even when you're behind a VPN or proxy.
@@ -17,13 +17,13 @@ This library does exactly that lookup, then classifies what it finds.
 ## Install
 
 ```bash
-npm install webrtc-leak-detector
+npm install webrtc-leak-check
 ```
 
 ## Usage
 
 ```ts
-import { detectWebRTCLeak } from "webrtc-leak-detector";
+import { detectWebRTCLeak } from "webrtc-leak-check";
 
 const result = await detectWebRTCLeak();
 

@@ -1,5 +1,5 @@
 /**
- * webrtc-leak-detector
+ * webrtc-leak-check
  * Zero-dependency WebRTC IP leak detector for the browser.
  *
  * WebRTC can expose your real local and public IP addresses to a web page
@@ -75,7 +75,7 @@ function getRTCPeerConnection(): typeof RTCPeerConnection | undefined {
  *
  * @example
  * ```ts
- * import { detectWebRTCLeak } from "webrtc-leak-detector";
+ * import { detectWebRTCLeak } from "webrtc-leak-check";
  * const result = await detectWebRTCLeak();
  * if (result.leak) console.warn("WebRTC exposed public IPs:", result.publicIPs);
  * ```
