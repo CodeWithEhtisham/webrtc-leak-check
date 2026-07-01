@@ -1,7 +1,7 @@
 {
   "name": "webrtc-leak-check",
-  "version": "0.1.0",
-  "description": "Zero-dependency WebRTC IP leak detector for the browser. Reveals the local and public IP addresses WebRTC exposes, even behind a VPN.",
+  "version": "0.2.0",
+  "description": "Zero-dependency WebRTC IP leak detector for the browser. Parses ICE candidates to reveal the public (srflx) and local (host) IPs WebRTC exposes, even behind a VPN.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -18,7 +18,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prepublishOnly": "npm run build"
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
   },
   "keywords": [
     "webrtc",
